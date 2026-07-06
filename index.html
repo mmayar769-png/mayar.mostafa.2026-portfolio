@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mayar Mostafa — Content Creator & Copywriter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F3E9D2;
+    --paper:#FBF6EA;
+    --olive:#7C8A4E;
+    --olive-dark:#5F6B3A;
+    --black:#1B1812;
+    --pink:#E7A8AF;
+    --pink-deep:#D98B95;
+    --ink:#2B2620;
+    --ink-soft:#5c5648;
+    --line: rgba(27,24,18,0.12);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0;
+    color:var(--black);
+  }
+  em{font-style:italic; color:var(--olive-dark);}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:12px;
+    color:var(--olive-dark);
+  }
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  section{scroll-margin-top:110px;}
+
+  /* ---------- FOLDER TAB NAV ---------- */
+  .tabnav{
+    position:sticky; top:0; z-index:50;
+    display:flex; justify-content:center;
+    padding-top:18px;
+    background:linear-gradient(var(--cream) 60%, transparent);
+  }
+  .tabnav ul{
+    list-style:none; display:flex; margin:0; padding:0; gap:2px;
+  }
+  .tabnav li{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.06em;
+    padding:10px 20px 12px;
+    border-radius:10px 10px 0 0;
+    cursor:pointer;
+    position:relative;
+    top:6px;
+    transition: top .18s ease, box-shadow .18s ease;
+    box-shadow: 0 -2px 6px rgba(0,0,0,0.05);
+    border:1px solid var(--line);
+    border-bottom:none;
+  }
+  .tabnav li:nth-child(1){background:var(--paper); color:var(--ink);}
+  .tabnav li:nth-child(2){background:var(--olive); color:var(--paper); transform:rotate(-1deg);}
+  .tabnav li:nth-child(3){background:var(--black); color:var(--cream); transform:rotate(1deg);}
+  .tabnav li:nth-child(4){background:var(--pink); color:var(--black); transform:rotate(-0.5deg);}
+  .tabnav li.active{ top:0; box-shadow:0 -6px 14px rgba(0,0,0,0.12);}
+  @media(max-width:520px){
+    .tabnav ul{gap:0;}
+    .tabnav li{padding:9px 12px 10px; font-size:11px;}
+  }
+
+  .panel{display:none; animation:fade .4s ease;}
+  .panel.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:70px 0 60px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap:48px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(34px, 5vw, 58px);
+    line-height:1.08;
+    font-weight:600;
+    margin:14px 0 20px;
+  }
+  .hero p.lead{
+    font-size:17px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin:0 0 30px;
+  }
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:.04em;
+    padding:13px 24px;
+    border-radius:30px;
+    text-decoration:none;
+    display:inline-block;
+    cursor:pointer;
+    border:1px solid var(--black);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn.solid{background:var(--black); color:var(--cream);}
+  .btn.outline{background:transparent; color:var(--black);}
+
+  .photo-frame{
+    position:relative;
+    border-radius:18px;
+    overflow:hidden;
+    aspect-ratio: 4/5;
+    background:var(--paper);
+    box-shadow: 0 24px 50px -20px rgba(27,24,18,0.35);
+    transform:rotate(1.5deg);
+  }
+  .photo-frame img{width:100%; height:100%; object-fit:cover; display:block;}
+  .photo-tag{
+    position:absolute; bottom:14px; left:14px;
+    background:var(--pink);
+    color:var(--black);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    padding:6px 12px;
+    border-radius:20px;
+    transform:rotate(-2deg);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{padding:50px 0 70px;}
+  .about-top{max-width:60ch; margin-bottom:44px;}
+  .about-top h2{font-size:clamp(26px,3.4vw,36px); margin:10px 0 16px;}
+  .about-top p{color:var(--ink-soft); line-height:1.7; font-size:16px;}
+
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:16px;
+  }
+  @media(max-width:640px){.skills-grid{grid-template-columns:1fr;}}
+  .skill-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 24px;
+  }
+  .skill-card h3{font-size:17px; font-weight:600; margin-bottom:8px; font-family:'Manrope',sans-serif;}
+  .skill-card p{margin:0; color:var(--ink-soft); font-size:14.5px; line-height:1.55;}
+
+  .meta-row{
+    display:flex; gap:34px; flex-wrap:wrap;
+    margin-top:44px;
+    padding-top:30px;
+    border-top:1px solid var(--line);
+  }
+  .meta-item .eyebrow{margin-bottom:6px; display:block;}
+  .meta-item strong{font-family:'Fraunces',serif; font-size:20px; font-weight:600;}
+
+  /* ---------- WORK ---------- */
+  .work{padding:50px 0 70px;}
+  .work-top{margin-bottom:34px; max-width:60ch;}
+  .work-top h2{font-size:clamp(26px,3.4vw,36px); margin:10px 0 12px;}
+  .work-top p{color:var(--ink-soft); line-height:1.6;}
+
+  .cat-nav{
+    display:flex; gap:10px; flex-wrap:wrap;
+    margin-bottom:28px;
+  }
+  .cat-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    padding:9px 16px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    cursor:pointer;
+  }
+  .cat-btn.active{background:var(--black); color:var(--cream); border-color:var(--black);}
+
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:16px;
+  }
+  @media(max-width:860px){.card-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.card-grid{grid-template-columns:1fr;}}
+
+  .work-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:18px 18px 16px;
+    text-decoration:none;
+    color:var(--ink);
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .work-card:hover{transform:translateY(-3px); box-shadow:0 14px 26px -16px rgba(27,24,18,0.35);}
+  .work-card .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.05em;
+    color:var(--olive-dark);
+    text-transform:uppercase;
+  }
+  .work-card .num{font-family:'Fraunces',serif; font-size:22px; font-weight:600;}
+  .work-card .go{font-size:13px; color:var(--ink-soft); display:flex; align-items:center; gap:6px; margin-top:auto;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--black);
+    color:var(--cream);
+    padding:70px 0 80px;
+    border-radius:26px;
+    margin:0 20px 40px;
+  }
+  .contact .wrap{max-width:900px;}
+  .contact .eyebrow{color:var(--pink);}
+  .contact h2{color:var(--cream); font-size:clamp(28px,4vw,42px); margin:12px 0 18px;}
+  .contact p.lead{color:#c9c3b3; max-width:52ch; line-height:1.65; margin-bottom:34px;}
+  .contact-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  @media(max-width:700px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:14px;
+    padding:22px;
+    text-decoration:none;
+    color:var(--cream);
+  }
+  .contact-card .eyebrow{color:var(--pink); margin-bottom:10px; display:block;}
+  .contact-card strong{font-family:'Fraunces',serif; font-size:18px; display:block;}
+
+  footer{
+    text-align:center;
+    padding:26px 0 40px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+<nav class="tabnav">
+  <ul>
+    <li data-tab="home" class="active">home</li>
+    <li data-tab="about">about</li>
+    <li data-tab="work">work</li>
+    <li data-tab="contact">contact</li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="panel active">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Content Creator & Copywriter — Egypt</span>
+        <h1>Words that make people see <em>themselves</em> in the story.</h1>
+        <p class="lead">I'm Mayar. I write, I create, and I always leave a unique touch — so a brand doesn't just get seen, it gets remembered.</p>
+        <div class="cta-row">
+          <span class="btn solid" onclick="showTab('work')">View my work</span>
+          <span class="btn outline" onclick="showTab('contact')">Get in touch</span>
+        </div>
+      </div>
+      <div class="photo-frame">
+        <img src="mayar-photo.jpg" alt="Mayar Mostafa">
+        <span class="photo-tag">Mayar Mostafa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="panel">
+  <div class="wrap about">
+    <div class="about-top">
+      <span class="eyebrow">About</span>
+      <h2>2 years of turning ideas into stories that sell.</h2>
+      <p>I write content that lands the idea fast and makes people feel it was made just for them — turning an ordinary idea into a message people actually stop for. Every project gets its own voice, built around what the brand needs to say and who it's saying it to.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Content writing</h3>
+        <p>Writing that gets the idea across fast, and makes the reader feel it's speaking to them directly.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Video scripts</h3>
+        <p>Scripts that hook from second one and hold attention to the last frame — balancing the idea with entertainment so the video actually performs.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Creative campaigns</h3>
+        <p>Unconventional ideas that make a brand stand out in a crowded feed, built around a clear goal and real engagement.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Trend-led content</h3>
+        <p>Tracking what people are talking about and connecting it to the brand's message in a way that feels natural, not forced.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Blogs & long-form</h3>
+        <p>Clear, structured long-form writing that holds attention from the first line to the last.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Content strategy</h3>
+        <p>Planning content around the brand's real priorities — not just filling a calendar.</p>
+      </div>
+    </div>
+
+    <div class="meta-row">
+      <div class="meta-item">
+        <span class="eyebrow">Experience</span>
+        <strong>2 years</strong>
+      </div>
+      <div class="meta-item">
+        <span class="eyebrow">Languages</span>
+        <strong>Arabic & English</strong>
+      </div>
+      <div class="meta-item">
+        <span class="eyebrow">Market</span>
+        <strong>Egyptian market</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="panel">
+  <div class="wrap work">
+    <div class="work-top">
+      <span class="eyebrow">Selected Work</span>
+      <h2>Ideas, captions, scripts & campaigns — written and conceptualized by me.</h2>
+      <p>Each piece below is live on Facebook. Tap through to read the full post, caption or script in context.</p>
+    </div>
+
+    <div class="cat-nav" id="catNav"></div>
+    <div class="card-grid" id="cardGrid"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="panel">
+  <div class="wrap">
+    <div class="contact">
+      <div class="wrap">
+        <span class="eyebrow">Let's work together</span>
+        <h2>Have a brand story worth telling?</h2>
+        <p class="lead">I'm currently open to new projects across the Egyptian market — content strategy, scripts, campaigns, and everything in between.</p>
+        <div class="contact-grid">
+          <a class="contact-card" href="https://wa.me/201096109537" target="_blank">
+            <span class="eyebrow">WhatsApp / Phone</span>
+            <strong>+20 109 610 9537</strong>
+          </a>
+          <a class="contact-card" href="mailto:mmayar769@gmail.com">
+            <span class="eyebrow">Email</span>
+            <strong>mmayar769@gmail.com</strong>
+          </a>
+          <a class="contact-card" href="https://www.linkedin.com/in/mayar-mostafa-b941b326b" target="_blank">
+            <span class="eyebrow">LinkedIn</span>
+            <strong>Mayar Mostafa ↗</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Mayar Mostafa — Content Creator & Copywriter</footer>
+
+<script>
+  // ---- tab switching ----
+  function showTab(name){
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.tabnav li').forEach(li=>li.classList.remove('active'));
+    document.getElementById(name).classList.add('active');
+    document.querySelector('.tabnav li[data-tab="'+name+'"]').classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.querySelectorAll('.tabnav li').forEach(li=>{
+    li.addEventListener('click', ()=>showTab(li.dataset.tab));
+  });
+
+  // ---- work data ----
+  const works = [
+    {cat:'posts', tag:'Post idea & caption', url:'https://www.facebook.com/share/p/17YR6knXeP/'},
+    {cat:'posts', tag:'Post idea & caption', url:'https://www.facebook.com/photo.php?fbid=122187028490377257&set=pb.61561317728320.-2207520000&type=3'},
+    {cat:'posts', tag:'Post idea & caption', url:'https://www.facebook.com/photo.php?fbid=122174824394377257&set=pb.61561317728320.-2207520000&type=3'},
+    {cat:'trend', tag:'Trend-driven content', url:'https://www.facebook.com/share/v/1CjXrWKpgH/'},
+    {cat:'posts', tag:'Post idea & caption', url:'https://www.facebook.com/share/v/1ELEuJqad8/'},
+    {cat:'campaigns', tag:'Shock-value marketing', url:'https://www.facebook.com/share/p/1LBmUZfxJF/'},
+    {cat:'campaigns', tag:'Sales campaign copy', url:'https://www.facebook.com/share/p/1Dg8KV1iLb/'},
+    {cat:'posts', tag:'Post idea & caption', url:'https://www.facebook.com/share/p/1CjVsfGFSm/'},
+    {cat:'scripts', tag:'Video script & caption', url:'https://www.facebook.com/reel/1695051938136222'},
+    {cat:'scripts', tag:'Video script & caption', url:'https://www.facebook.com/share/r/17Mg766PdQ/'},
+    {cat:'scripts', tag:'Video script & caption', url:'https://www.facebook.com/share/r/1JVFuBnWzM/'},
+    {cat:'campaigns', tag:'Campaign idea & copy', url:'https://www.facebook.com/share/p/1Dh3xiLPKq/'},
+    {cat:'trend', tag:'Ramadan season content', url:'https://www.facebook.com/photo.php?fbid=122211144074352456&set=pb.61560573691540.-2207520000&type=3'},
+    {cat:'posts', tag:'Post idea & caption', url:'https://www.facebook.com/photo.php?fbid=122204013230352456&set=pb.61560573691540.-2207520000&type=3'},
+    {cat:'posts', tag:'Post idea & caption', url:'https://www.facebook.com/photo.php?fbid=122203809560352456&set=pb.61560573691540.-2207520000&type=3'},
+    {cat:'trend', tag:'Global occasion', url:'https://www.facebook.com/share/p/1BfeDERUTe/'},
+    {cat:'trend', tag:'Global occasion', url:'https://www.facebook.com/photo.php?fbid=122171260112352456&set=pb.61560573691540.-2207520000&type=3'},
+    {cat:'trend', tag:'Event coverage', url:'https://www.facebook.com/photo.php?fbid=122181060554352456&set=pb.61560573691540.-2207520000&type=3'},
+    {cat:'posts', tag:'Post idea & caption', url:'https://www.facebook.com/share/v/19y4F4QZsr/'},
+    {cat:'scripts', tag:'Video script', url:'https://www.facebook.com/share/r/17x5RMNmNT/'},
+    {cat:'scripts', tag:'Video script', url:'https://www.facebook.com/reel/1884092168958205'},
+    {cat:'scripts', tag:'Video script', url:'https://www.facebook.com/reel/1887166135502216'},
+    {cat:'posts', tag:'Post idea & caption', url:'https://www.facebook.com/share/v/1N2aasT1F3/'},
+    {cat:'scripts', tag:'Video script', url:'https://www.facebook.com/reel/1426909192497252'},
+    {cat:'scripts', tag:'Video script', url:'https://www.facebook.com/reel/848882684624466'},
+    {cat:'scripts', tag:'Video script', url:'https://www.facebook.com/reel/1992540394880081'},
+    {cat:'scripts', tag:'Video script', url:'https://www.facebook.com/reel/1314717786871648'},
+    {cat:'scripts', tag:'Video script', url:'https://www.facebook.com/reel/1361328332109925'},
+    {cat:'scripts', tag:'Video script', url:'https://www.facebook.com/reel/1458862358483790'},
+    {cat:'scripts', tag:'Video script', url:'https://www.facebook.com/reel/1509730197058913'},
+    {cat:'posts', tag:'Post idea & caption', url:'https://www.facebook.com/share/p/19xq3j22bA/'},
+    {cat:'posts', tag:'Post idea & caption', url:'https://www.facebook.com/share/p/1CQWrQu9Lg/'},
+    {cat:'posts', tag:'Post idea & caption', url:'https://www.facebook.com/share/p/1Dydxjseya/'},
+    {cat:'scripts', tag:'Idea & video script', url:'https://www.facebook.com/share/r/1ZnFXcFfWk/'},
+    {cat:'scripts', tag:'Idea & video script', url:'https://www.facebook.com/reel/693277756793700'}
+  ];
+
+  const catLabels = {all:'All work', posts:'Posts & Captions', scripts:'Scripts & Reels', campaigns:'Campaigns', trend:'Trend & Seasonal'};
+  let activeCat = 'all';
+
+  function renderCats(){
+    const nav = document.getElementById('catNav');
+    nav.innerHTML = '';
+    Object.keys(catLabels).forEach(key=>{
+      const btn = document.createElement('span');
+      btn.className = 'cat-btn' + (key===activeCat ? ' active' : '');
+      btn.textContent = catLabels[key];
+      btn.onclick = ()=>{ activeCat = key; renderCats(); renderCards(); };
+      nav.appendChild(btn);
+    });
+  }
+
+  function renderCards(){
+    const grid = document.getElementById('cardGrid');
+    grid.innerHTML = '';
+    const filtered = works.filter(w => activeCat==='all' || w.cat===activeCat);
+    filtered.forEach((w, i)=>{
+      const a = document.createElement('a');
+      a.className = 'work-card';
+      a.href = w.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.innerHTML = `
+        <span class="num">${String(i+1).padStart(2,'0')}</span>
+        <span class="tag">${w.tag}</span>
+        <span class="go">View on Facebook →</span>
+      `;
+      grid.appendChild(a);
+    });
+  }
+
+  renderCats();
+  renderCards();
+</script>
+
+</body>
+</html>
